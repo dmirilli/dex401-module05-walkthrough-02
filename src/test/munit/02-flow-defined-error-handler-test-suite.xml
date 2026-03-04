@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="   http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd   http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd   http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="02-flow-defined-error-handler-test-suite.xml"/>
+    <munit:test description="Test" doc:id="a11ec9e1-5dd2-4946-a550-5974e4f47e8c" name="flowDefinedErrorHandler-test-suite-flowDefinedErrorHandlerFlowTest">
+        <munit:execution>
+            <flow-ref doc:id="da05da27-fc59-4d58-b793-ce23a377e5aa" doc:name="Flow-ref to flowDefinedErrorHandlerFlow" name="flowDefinedErrorHandlerFlow"/>
+            <logger doc:id="7609fe32-946b-465e-ab83-ea854198e097" doc:name="This Will Execute" level="INFO"/>
+        </munit:execution>
+        <munit:validation>
+            <munit-tools:verify-call doc:name="Verify Unreachable Code was not called" doc:id="95aa3a4e-6211-416d-9c5d-e63dfdcd6cd9" processor="logger" times="0" >
+                <munit-tools:with-attributes >
+                    <munit-tools:with-attribute whereValue="Unreachable Code" attributeName="doc:name" />
+                </munit-tools:with-attributes>
+            </munit-tools:verify-call>
+        </munit:validation>
+    </munit:test>
+
+</mule>

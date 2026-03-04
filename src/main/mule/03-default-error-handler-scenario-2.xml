@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:validation="http://www.mulesoft.org/schema/mule/validation" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/validation http://www.mulesoft.org/schema/mule/validation/current/mule-validation.xsd">
+    <flow name="main-entry-flow-scenario-2" doc:id="d5888dbc-e5ea-4e56-9c64-29730d603bbc" >
+        <flow-ref doc:name="Flow Reference" doc:id="c203048d-d365-43cf-a2f8-76a3e5a7d4d7" name="intermediate-flow-scenario-2"/>
+        <logger level="INFO" doc:name="This Will Execute" doc:id="50e52109-0758-4d2f-a4c5-d415b2fac598" />
+    </flow>
+    <flow name="intermediate-flow-scenario-2" doc:id="c9eb9d1d-f554-4920-9934-513ab31a563b" >
+        <flow-ref doc:name="Flow Reference" doc:id="16ec7340-973f-4561-9222-096405ff179d" name="failing-flow-scenario-2"/>
+        <logger level="INFO" doc:name="This Will Execute" doc:id="f63264b8-8b94-45fd-b65c-8e843a77ee96" />
+    </flow>
+    <flow name="failing-flow-scenario-2" doc:id="4ae18b4a-82aa-4c6d-b31f-b363b840ea6e" >
+        <validation:is-true doc:name="Throw a validation error" doc:id="baa4db85-b022-48fa-98cb-8f250cdb8e6b" message="This is the validation message!" />
+        <logger level="INFO" doc:name="Unreacheable Code" doc:id="8cda901f-85ba-4379-84b7-7386748c17f7" />
+    </flow>
+</mule>

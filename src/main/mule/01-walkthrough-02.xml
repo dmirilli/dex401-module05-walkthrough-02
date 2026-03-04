@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:validation="http://www.mulesoft.org/schema/mule/validation" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/validation http://www.mulesoft.org/schema/mule/validation/current/mule-validation.xsd">
+	<flow name="walkthrough-02Flow" doc:id="8467d849-90cb-4395-9b2b-50ee4f4c9816" >
+        <validation:is-true doc:id="16f2ebba-a898-4fa0-99e5-7e6e8ff673f9" message="This is the validation message!" doc:name="Throw a validation error" />
+        <logger level="INFO" doc:name="Unreachable Code" doc:id="6a88391d-3fec-47a8-9655-1fb742495ce8" />
+    </flow>
+    <flow name="dex401-module05-walkthrough-02Flow" doc:id="b154346d-7800-4cba-8a1a-0a5297981d09" >
+        <validation:is-true doc:name="Throw an expression error" doc:id="fb61260c-2b00-4f83-8eef-7c36f2d6ddb6" expression='#[invalid dataweave expression]' message="This is the expression error message!"/>
+        <logger level="INFO" doc:name="Unreachable Code" doc:id="8008fe69-2e71-451e-9398-368d9e9755a9" />
+    </flow>
+    <flow name="dex401-module05-walkthrough-02Flow1" doc:id="579188c6-ef42-47b8-927d-13f7c17e4470" >
+        <validation:is-true doc:name="Throw a validation error" doc:id="cf01f976-f483-420c-bc46-401ce6e1cf78" message="This is the validation message!" />
+        <logger level="INFO" doc:name="Unreachable Code" doc:id="e1e80435-3865-4be9-954b-9199dde6f42d" />
+        <error-handler >
+            <on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="f5b3c612-509b-43ba-8aae-0fcf306899a9" >
+                <logger level="ERROR" doc:name="Logger" doc:id="d609e6f8-e7c5-4eee-8b58-76fa943904bb" message="This is the On Error Continue" />
+            </on-error-continue>
+        </error-handler>
+    </flow>
+</mule>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="03-default-error-handler-scenario-2-test-suite.xml" />
+    <munit:test name="03-default-error-handler-scenario-2-test-suite-main-entry-flow-scenario-2Test" doc:id="60df384d-956a-4e90-903e-dd351784e303" description="Test">
+        <munit:execution >
+            <flow-ref doc:name="Flow-ref to main-entry-flow-scenario-2" doc:id="eb4fd718-43bd-48e0-8611-dd739310c73f" name="main-entry-flow-scenario-2"/>
+            <logger level="INFO" doc:name="This Will Execute" doc:id="19793a77-565e-4305-9821-d50545075220" />
+        </munit:execution>
+        <munit:validation >
+            <munit-tools:verify-call doc:name='Verify calls to "This Will Execute" Loggers' doc:id="e8a80af0-811a-4d69-8d53-9f5bb9b45f4d" processor="logger" times="3">
+                <munit-tools:with-attributes >
+                    <munit-tools:with-attribute whereValue="This Will Execute" attributeName="doc:name" />
+                </munit-tools:with-attributes>
+            </munit-tools:verify-call>
+            <munit-tools:verify-call doc:name="Verify Unreachable Code was not called" doc:id="023430bb-96cb-40ef-bde0-cc46f729138b" processor="logger" times="0" >
+                <munit-tools:with-attributes >
+                    <munit-tools:with-attribute whereValue="Unreachable Code" attributeName="doc:name" />
+                </munit-tools:with-attributes>
+            </munit-tools:verify-call>
+        </munit:validation>
+    </munit:test>
+
+</mule>

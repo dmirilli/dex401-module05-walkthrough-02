@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:validation="http://www.mulesoft.org/schema/mule/validation" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/validation http://www.mulesoft.org/schema/mule/validation/current/mule-validation.xsd">
+    <flow name="flowDefinedErrorHandlerFlow" doc:id="268f0a65-e912-45d4-ab32-afd5f75d1f37" >
+        <validation:is-true doc:name="Throw an Error" doc:id="b902001c-d558-442d-ac84-0fba618932ae" message="This is the validation message!" />
+        <logger level="INFO" doc:name="Unreacheable Code" doc:id="9c265538-6464-432b-858a-d1f32f4cac84" />
+        <error-handler ref="flowDefinedErrorHandlerError_Handler" />
+    </flow>
+    <error-handler name="flowDefinedErrorHandlerError_Handler" doc:id="4000c288-506b-4bcd-a5ed-700650534f88" >
+        <on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="07489653-1752-45c8-9c33-946c06bbf7a4" >
+            <logger level="ERROR" doc:name="Logger" doc:id="d5007419-b936-4e2f-8592-1a06d23de75c" message="This is the On Error Continue" />
+        </on-error-continue>
+    </error-handler>
+</mule>

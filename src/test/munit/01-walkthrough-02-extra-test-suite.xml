@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="01-walkthrough-02-extra-test-suite.xml" />
+	<munit:test name="01-walkthrough-02-extra-test-suite-01-walkthrough-02-extraFlow01Test" doc:id="b5a3f070-c7d0-4056-9ffb-cca05326f2bc" description="Test">
+		<munit:execution>
+			<try doc:name="Try" doc:id="20a8cc88-8dfc-43df-bba3-0e8d22a40670" >
+				<flow-ref doc:name="Flow-ref to 01-walkthrough-02-extraFlow-01" doc:id="892b51a0-6ac3-4f8d-8292-55df9c0b40c4" name="01-walkthrough-02-extraFlow-01" />
+				<logger level="INFO" doc:name="Unreachable Code" doc:id="1e9016aa-8b41-493d-9831-2406d8f97d70" />
+				<error-handler >
+					<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="bfc5c807-87c9-4521-a5fc-61d39c28175a" >
+						<logger level="ERROR" doc:name="Logger" doc:id="aa3d1e46-058d-4d43-8dc4-fefe6dbf5208" message="This is the On Error Continue from MUnit" />
+					</on-error-continue>
+				</error-handler>
+			</try>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:verify-call doc:name="Verify Unreachable Code was not called" doc:id="68486ec6-34d4-45d9-b1b9-19e12631c487" processor="logger" times="0" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="Unreachable Code" attributeName="doc:name" />
+				</munit-tools:with-attributes>
+			</munit-tools:verify-call>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="01-walkthrough-02-extra-test-suite-01-walkthrough-02-extraFlow02Test1" doc:id="9f65e304-a353-4c7b-b787-59a763c9be62" description="Test" >
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to 01-walkthrough-02-extraFlow-02" doc:id="6f4c6acf-c695-4932-b4c7-4d4ce8ef1121" name="01-walkthrough-02-extraFlow-02" />
+			<logger level="INFO" doc:name="Logger" doc:id="f06ed86d-ef5f-4d41-958a-6d1c41349dfa" message="This is the logger from MUnit" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:verify-call doc:name="Verify Unreachable Code was not called" doc:id="ccb6e3f2-fa40-45c8-8775-fe11b0a7024f" processor="logger" times="0" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="Unreachable Code" attributeName="doc:name" />
+				</munit-tools:with-attributes>
+			</munit-tools:verify-call>
+		</munit:validation>
+	</munit:test>
+
+</mule>

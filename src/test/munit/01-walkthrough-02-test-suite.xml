@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="   http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd   http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd   http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="01-walkthrough-02-test-suite.xml"/>
+    <munit:test description="Test" doc:id="7d914298-25fb-4aeb-b937-82ae5ea038dd" name="dex401-module05-walkthrough-02-test-suite-walkthrough-02FlowTest">
+        <munit:execution>
+            <flow-ref doc:id="8f068a27-2cb3-4350-a276-c9c49d03f33e" doc:name="Flow-ref to walkthrough-02Flow" name="walkthrough-02Flow"/>
+            <logger doc:id="2c471927-efe2-4329-a91d-5a78e74af053" doc:name="This Will Execute" level="INFO"/>
+        </munit:execution>
+        <munit:validation>
+            <munit-tools:verify-call doc:name="Verify Unreachable Code was not called" doc:id="b9792397-4e4d-463f-9e6f-5c2b9472b70d" processor="logger" times="0" >
+                <munit-tools:with-attributes >
+                    <munit-tools:with-attribute whereValue="Unreachable Code" attributeName="doc:name" />
+                </munit-tools:with-attributes>
+            </munit-tools:verify-call>
+        </munit:validation>
+    </munit:test>
+    <munit:test description="Test" doc:id="ea458114-7559-4a3d-a339-8827d3eb5a10" name="dex401-module05-walkthrough-02-test-suite-dex401-module05-walkthrough-02FlowTest">
+        <munit:execution>
+            <try doc:id="2ade145e-1f28-4299-a7f5-9d139bb91358" doc:name="Try">
+                <flow-ref doc:id="3369cf3d-1627-4c63-a28a-65c92ff6e34e" doc:name="Flow-ref to dex401-module05-walkthrough-02Flow" name="dex401-module05-walkthrough-02Flow"/>
+                <logger doc:id="f4290df7-6692-4212-bc16-42b812942b80" doc:name="Unreacheable Code" level="INFO"/>
+                <error-handler>
+                    <on-error-continue doc:id="b616b060-ef3f-44e3-b21a-40b09d092bea" doc:name="On Error Continue" enableNotifications="true" logException="true">
+                        <logger doc:id="52c81542-37bc-49e6-8922-15a9cd80c0ba" doc:name="Logger" level="ERROR" message="This is the error handler from munit test"/>
+                    </on-error-continue>
+                </error-handler>
+            </try>
+        </munit:execution>
+        <munit:validation>
+            <munit-tools:verify-call doc:name="Verify Unreachable Code was not called" doc:id="0a01a22a-9afe-475b-947a-891fbd8cbeee" processor="logger" times="0" >
+                <munit-tools:with-attributes >
+                    <munit-tools:with-attribute whereValue="Unreachable Code" attributeName="doc:name" />
+                </munit-tools:with-attributes>
+            </munit-tools:verify-call>
+        </munit:validation>
+    </munit:test>
+    <munit:test description="Test" doc:id="80a89194-b118-4501-aaf5-b3949be3681a" name="dex401-module05-walkthrough-02-test-suite-dex401-module05-walkthrough-02Flow1Test">
+        <munit:execution>
+			<flow-ref doc:id="ae0bd6f0-1052-4b2d-830b-c8c11b30b33c" doc:name="Flow-ref to dex401-module05-walkthrough-02Flow1" name="dex401-module05-walkthrough-02Flow1" />
+			<logger doc:id="2eb0f0da-0f9c-400b-8ac2-54c349343638" doc:name="Logger" level="ERROR" message="This is the error handler from munit test" />
+        </munit:execution>
+        <munit:validation>
+            <munit-tools:verify-call doc:name="Verify Unreachable Code was not called" doc:id="5dd6157f-4356-4bb9-b20c-9cde8dbc9ec3" processor="logger" times="0" >
+                <munit-tools:with-attributes >
+                    <munit-tools:with-attribute whereValue="Unreachable Code" attributeName="doc:name" />
+                </munit-tools:with-attributes>
+            </munit-tools:verify-call>
+        </munit:validation>
+    </munit:test>
+
+</mule>

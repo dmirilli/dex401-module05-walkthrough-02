@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="   http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd   http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd   http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<munit:config name="03-default-error-handler-scenario-1-test-suite.xml"/>
+    <munit:test description="Test" doc:id="3a4a742d-4ec5-4ada-a8f2-8f1feb9a3dae" name="03-default-error-handler-scenario-1-test" timeOut="9000000">
+        <munit:execution>
+			<try doc:id="df16fc04-fb94-43fb-b29b-da07ff071cba" doc:name="Try">
+                <flow-ref doc:id="0f9120e0-856a-43ad-81d7-84f7a3d42aff" doc:name="Flow-ref to loopFlow" name="main-entry-flow-scenario-1"/>
+                <logger doc:id="a4d38784-b661-41b9-a1b0-ba9b688c2278" doc:name="Unreacheable Code" level="INFO"/>
+                <error-handler>
+                    <on-error-continue doc:id="8bfa81de-b198-436d-9b9b-1e3a04419285" doc:name="On Error Continue" enableNotifications="true" logException="true">
+                        <logger doc:id="f61e615e-112b-4ddf-8615-0198a77d50c4" doc:name="Logger" level="ERROR" message="This is the error handler from munit test"/>
+                    </on-error-continue>
+                </error-handler>
+            </try>
+        </munit:execution>
+        <munit:validation>
+			<munit-tools:assert-equals doc:name="Global Error Count is 3" doc:id="5af2aa42-b464-471d-88b8-a15c4c1fe947" actual="#[vars.globalErrorCount]" expected="#[3]"/>
+			<munit-tools:verify-call doc:id="c0c68e9b-a609-41fc-b810-eed90f5108c3" doc:name="Check if increment globalErrorCount was called 3 times" processor="set-variable" times="3">
+                <munit-tools:with-attributes>
+                    <munit-tools:with-attribute attributeName="doc:name" whereValue="Increment globalErrorCount"/>
+                </munit-tools:with-attributes>
+            </munit-tools:verify-call>
+            <munit-tools:verify-call doc:name="Verify Unreachable Code was not called" doc:id="69f6f58e-6c0e-4574-a88b-682ceeb8f246" processor="logger" times="0" >
+                <munit-tools:with-attributes >
+                    <munit-tools:with-attribute whereValue="Unreachable Code" attributeName="doc:name" />
+                </munit-tools:with-attributes>
+            </munit-tools:verify-call>
+        </munit:validation>
+    </munit:test>
+
+</mule>

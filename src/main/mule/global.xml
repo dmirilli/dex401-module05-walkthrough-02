@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd">
+    <configuration doc:name="Configuration" doc:id="72e00d3c-c8ee-4286-9a9a-e76d7f6509d2" defaultErrorHandler-ref="globalError_Handler" />
+    <error-handler name="globalError_Handler" doc:id="cfd0f4a6-e133-465f-bb92-e6c86f455454" >
+        <on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="3461607b-6354-413e-8689-7442f03056dd" type="VALIDATION:INVALID_BOOLEAN">
+            <logger level="ERROR" doc:name="Logger" doc:id="388bfe98-d69a-4519-89c0-27083d85ff27" message="This is the On Error Continue from Global Error Handler" />
+        </on-error-continue>
+        <on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="ca1059c4-c2a5-4ee7-b9c7-49ec4ba611f5" type="EXPRESSION">
+            <logger level="ERROR" doc:name="Logger" doc:id="7acd15f4-4850-450a-903a-f524d2b1e282" message="This is the On Error Propagate from Global Error Handler"/>
+        </on-error-propagate>
+        <on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="f39ee05e-01d7-4be1-a3d8-8b8a71328d54" type="ANY">
+            <set-variable value="#[(vars.globalErrorCount default 0) + 1]" doc:name="Increment globalErrorCount" doc:id="8d9d32ee-4075-4946-8e96-4adfd5e3ef0b" variableName="globalErrorCount" />
+            <logger level="ERROR" doc:name="Logger" doc:id="db777d39-db25-4424-9923-c77ef4f5d776" message='#[output application/json&#10;---&#10;{&#10;message: "This is the On Error Propagate from Global Error Handler processing the error type ANY."&#10;, count: vars.globalErrorCount&#10;, errorType: error.errorType&#10;}]' />
+        </on-error-propagate>
+    </error-handler>
+</mule>

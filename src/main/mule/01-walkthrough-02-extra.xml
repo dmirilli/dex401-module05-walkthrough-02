@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule
+	xmlns:validation="http://www.mulesoft.org/schema/mule/validation"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/validation http://www.mulesoft.org/schema/mule/validation/current/mule-validation.xsd">
+	<flow name="01-walkthrough-02-extraFlow-01"
+		doc:id="7f91f18d-60a7-48a1-9abe-8b9ca13e3b6b">
+		<try doc:name="Try" doc:id="aba87393-28ed-4cd3-9a47-27b8a529f7db">
+			<validation:is-true 
+				doc:name="Is true"
+				doc:id="f95ce5aa-bdd6-41af-aff6-5e67860e2e2d" />
+			<logger 
+				level="INFO" 
+				doc:name="Unreachable Code"
+				doc:id="5baa1ae6-5367-4ef2-b642-e37832f1afc8" />
+			<error-handler>
+				<on-error-propagate 
+					enableNotifications="true"
+					logException="true" 
+					doc:name="On Error Propagate"
+					doc:id="56a6368b-8fe6-4ae9-a5bf-fbdb8481b7c6">
+					<logger 
+						level="ERROR" 
+						doc:name="Logger"
+						doc:id="b098a7b6-9c9a-4624-bac7-8b21475d3c25"
+						message="This is the error handler from try scope" />
+				</on-error-propagate>
+			</error-handler>
+		</try>
+		<error-handler>
+			<on-error-propagate enableNotifications="true"
+				logException="true" doc:name="On Error Propagate"
+				doc:id="0cea91fa-8471-4553-b37b-00aca8953972">
+				<logger level="ERROR" doc:name="Logger"
+					doc:id="ffdca1db-277a-4805-a4a7-1ff2bf053062"
+					message="This is the error handler from flow error handler" />
+			</on-error-propagate>
+		</error-handler>
+	</flow>
+	<flow name="01-walkthrough-02-extraFlow-02"
+		doc:id="7e56159f-5ed7-4c13-b41a-7d9fd4dc0dbc">
+		<try doc:name="Try" doc:id="37dffd4d-1025-427f-beec-0577987fb347">
+			<validation:is-true doc:name="Is true"
+				doc:id="5eb7d2ab-d778-44c5-a589-faef9cd5ecfd" />
+			<logger level="INFO" doc:name="Unreachable Code"
+				doc:id="769de610-f4e8-4985-a20f-42495f506893" />
+			<error-handler>
+				<on-error-propagate enableNotifications="true"
+					logException="true" doc:name="On Error Propagate"
+					doc:id="06397374-c082-43e7-af9c-529173f4217c">
+					<logger level="ERROR" doc:name="Logger"
+						doc:id="4f9634d2-f76f-4a18-93e0-e32b21b4bcad"
+						message="This is the error handler from try scope" />
+				</on-error-propagate>
+			</error-handler>
+		</try>
+		<error-handler ref="globalError_Handler">
+			<on-error-propagate enableNotifications="true"
+				logException="true" doc:name="On Error Propagate"
+				doc:id="1c2940dd-7f95-4228-a2d2-d5cbec8760cb">
+				<logger level="ERROR" doc:name="Logger"
+					doc:id="55360556-69c0-4f4c-9833-0998466a0fc4"
+					message="This is the error handler from flow error handler" />
+			</on-error-propagate>
+		</error-handler>
+	</flow>
+</mule>
